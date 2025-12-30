@@ -1,0 +1,106 @@
+.faq-container {
+  max-width: 900px;
+  margin: 4rem auto;
+}
+
+.faq-item {
+  background: linear-gradient(135deg, rgba(22, 27, 29, 0.92) 0%, rgba(15, 20, 25, 0.88) 100%);
+  border: 1.5px solid var(--border-medium);
+  border-radius: 16px;
+  margin-bottom: 1.2rem;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  backdrop-filter: blur(20px) saturate(180%);
+  box-shadow: 
+    0 6px 28px rgba(0, 0, 0, 0.4),
+    0 2px 8px rgba(16, 255, 112, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.faq-item:hover {
+  background: rgba(0, 255, 100, 0.02);
+  border-color: rgba(0, 255, 100, 0.15);
+  transform: translateX(8px);
+}
+
+.faq-item.active {
+  background: rgba(0, 255, 100, 0.05);
+  border-color: rgba(0, 255, 100, 0.3);
+  box-shadow: 0 8px 32px rgba(0, 255, 100, 0.1);
+}
+
+.faq-question {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.8rem 2rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.faq-question:hover {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.faq-icon {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 1.8rem;
+  color: var(--matrix-green-bright);
+  min-width: 32px;
+  text-align: center;
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  font-weight: 300;
+  text-shadow: 0 0 10px var(--matrix-green-glow);
+}
+
+.faq-item.active .faq-icon {
+  transform: rotate(180deg) scale(1.2);
+}
+
+.faq-question-text {
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+  font-weight: 600;
+  transition: color 0.3s ease;
+  letter-spacing: -0.01em;
+}
+
+.faq-item.active .faq-question-text {
+  color: var(--text-primary);
+}
+
+.faq-answer {
+  padding: 0 2rem 2rem 4.5rem;
+  animation: slideDown 0.4s ease;
+  border-top: 1px solid rgba(0, 255, 100, 0.1);
+  margin: 0 2rem;
+}
+
+.faq-answer p {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  font-weight: 300;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 768px) {
+  .faq-question {
+    gap: 1rem;
+  }
+  
+  .faq-answer {
+    padding-left: 2rem;
+  }
+}

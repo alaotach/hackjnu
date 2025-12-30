@@ -1,0 +1,150 @@
+.App {
+  position: relative;
+  min-height: 100vh;
+  transition: all 0.5s ease;
+}
+
+.App.konami-active {
+  animation: matrixGlitch 0.3s infinite;
+}
+
+@keyframes matrixGlitch {
+  0%, 100% {
+    filter: hue-rotate(0deg);
+  }
+  33% {
+    filter: hue-rotate(120deg);
+  }
+  66% {
+    filter: hue-rotate(240deg);
+  }
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+}
+
+.binary-divider {
+  text-align: center;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(0, 255, 100, 0.15), transparent);
+  margin: 3rem auto;
+  max-width: 100px;
+  opacity: 0.4;
+  position: relative;
+  border: none;
+}
+
+.binary-divider::before,
+.binary-divider::after {
+  display: none;
+}
+
+.section {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 4rem 2.5rem;
+  position: relative;
+}
+
+.section-title {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: clamp(2.5rem, 5vw, 3.8rem);
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  color: var(--text-primary);
+  position: relative;
+  display: inline-block;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  text-shadow: 0 0 40px var(--matrix-green-glow);
+}
+
+.section-title::before {
+  content: '> ';
+  color: var(--matrix-green-bright);
+  font-weight: 400;
+  text-shadow: 0 0 20px var(--matrix-green-glow);
+}
+
+.section-title::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 0;
+  width: 60px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--matrix-green-bright), transparent);
+  box-shadow: 0 0 10px var(--matrix-green-glow);
+}
+
+.section-subtitle {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  margin-bottom: 3.5rem;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes glowPulse {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(16, 255, 112, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(16, 255, 112, 0.6);
+  }
+}
+
+.fade-in {
+  animation: fadeIn 1s ease-out forwards;
+}
+
+.glow {
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glow:hover {
+  filter: drop-shadow(0 0 12px currentColor);
+  transform: translateY(-2px);
+}

@@ -1,0 +1,97 @@
+.themes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 2rem;
+  margin-top: 4rem;
+}
+
+.theme-card {
+  background: linear-gradient(135deg, rgba(22, 27, 29, 0.95) 0%, rgba(15, 20, 25, 0.9) 100%);
+  border: 1.5px solid var(--border-medium);
+  padding: 3rem;
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  backdrop-filter: blur(20px) saturate(180%);
+  box-shadow: 
+    0 12px 48px rgba(0, 0, 0, 0.5),
+    0 2px 12px rgba(16, 255, 112, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.theme-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--matrix-green-bright), transparent);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.theme-card::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 0;
+  height: 0;
+  background: radial-gradient(circle, rgba(0, 255, 100, 0.1), transparent 70%);
+  border-radius: 50%;
+  transition: all 0.6s ease;
+}
+
+.theme-card:hover {
+  border-color: rgba(0, 255, 100, 0.2);
+  transform: translateY(-8px) scale(1.02);
+  background: linear-gradient(135deg, rgba(0, 255, 100, 0.05) 0%, rgba(0, 0, 0, 0.3) 100%);
+  box-shadow: 0 12px 48px rgba(0, 255, 100, 0.15);
+}
+
+.theme-card:hover::before {
+  opacity: 0.7;
+}
+
+.theme-card:hover::after {
+  width: 300px;
+  height: 300px;
+}
+
+.theme-number {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.8rem;
+  color: var(--matrix-green-bright);
+  margin-bottom: 1.2rem;
+  letter-spacing: 0.15em;
+  font-weight: 600;
+  text-shadow: 0 0 10px var(--matrix-green-glow);
+}
+
+.theme-title {
+  font-size: 1.3rem;
+  color: var(--text-primary);
+  margin-bottom: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  position: relative;
+  z-index: 1;
+}
+
+.theme-desc {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  font-weight: 400;
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 768px) {
+  .themes-grid {
+    grid-template-columns: 1fr;
+  }
+}

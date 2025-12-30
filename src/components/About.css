@@ -1,0 +1,176 @@
+.about-content {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.about-text {
+  font-size: 1.2rem;
+  line-height: 1.9;
+  color: var(--text-secondary);
+  margin-bottom: 2.5rem;
+  text-align: left;
+  font-weight: 400;
+  position: relative;
+  padding-left: 2rem;
+  border-left: 3px solid var(--border-medium);
+  letter-spacing: -0.01em;
+}
+
+.about-text:hover {
+  border-left-color: rgba(0, 255, 100, 0.4);
+  color: var(--text-primary);
+  transition: all 0.3s ease;
+}
+
+.about-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 2rem;
+  margin: 5rem 0;
+  text-align: center;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 3rem 2rem;
+  background: linear-gradient(135deg, rgba(22, 27, 29, 0.95) 0%, rgba(15, 20, 25, 0.9) 100%);
+  border: 1.5px solid var(--border-medium);
+  border-radius: 20px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  backdrop-filter: blur(20px) saturate(180%);
+  box-shadow: 
+    0 12px 48px rgba(0, 0, 0, 0.5),
+    0 2px 12px rgba(16, 255, 112, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.stat-item::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(45deg, transparent 30%, rgba(0, 255, 100, 0.08) 50%, transparent 70%);
+  animation: rotate 8s linear infinite;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+@keyframes rotate {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.stat-item:hover {
+  transform: translateY(-10px);
+  border-color: var(--matrix-green-bright);
+  box-shadow: 
+    0 20px 64px rgba(0, 0, 0, 0.7),
+    0 6px 20px var(--matrix-green-glow),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.stat-item:hover::before {
+  opacity: 1;
+}
+
+.stat-item:hover .stat-value {
+  text-shadow: 0 0 50px var(--matrix-green-glow);
+}
+
+.stat-value {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 3.5rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--matrix-green-bright) 0%, #00cc50 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: 0.02em;
+  position: relative;
+  z-index: 1;
+  text-shadow: 0 0 40px var(--matrix-green-glow);
+}
+
+.stat-label {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-weight: 600;
+  position: relative;
+  z-index: 1;
+}
+
+.terminal-box {
+  background: linear-gradient(135deg, rgba(22, 27, 29, 0.98) 0%, rgba(15, 20, 25, 0.95) 100%);
+  border: 1.5px solid var(--border-medium);
+  border-radius: 20px;
+  padding: 3rem;
+  margin-top: 5rem;
+  font-family: 'IBM Plex Mono', monospace;
+  box-shadow: 
+    0 16px 56px rgba(0, 0, 0, 0.6),
+    0 4px 16px rgba(16, 255, 112, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(24px) saturate(180%);
+}
+
+.terminal-box::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--matrix-green-bright), transparent);
+  opacity: 0.6;
+}
+
+.terminal-line {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  margin: 0.7rem 0;
+  letter-spacing: 0.02em;
+  animation: fadeIn 0.5s ease-out backwards;
+}
+
+.terminal-line:nth-child(1) { animation-delay: 0.1s; }
+.terminal-line:nth-child(2) { animation-delay: 0.3s; }
+.terminal-line:nth-child(3) { animation-delay: 0.5s; }
+.terminal-line:nth-child(4) { animation-delay: 0.7s; }
+
+.terminal-line::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: var(--matrix-green-bright);
+  margin-right: 0.8rem;
+  opacity: 0.8;
+  box-shadow: 0 0 8px var(--matrix-green-glow);
+  border-radius: 2px;
+}
+
+.terminal-success {
+  color: var(--matrix-green-bright);
+  text-shadow: 0 0 10px var(--matrix-green-glow);
+  font-weight: 500;
+}
+
+@media (max-width: 768px) {
+  .about-stats {
+    gap: 2rem;
+  }
+}

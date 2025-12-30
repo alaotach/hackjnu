@@ -1,0 +1,119 @@
+.prizes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+  margin: 3rem 0;
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.prize-card {
+  background: linear-gradient(135deg, rgba(22, 27, 29, 0.95) 0%, rgba(15, 20, 25, 0.9) 100%);
+  border: 1.5px solid var(--border-medium);
+  padding: 3.5rem 2.5rem;
+  border-radius: 20px;
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(20px) saturate(180%);
+  box-shadow: 
+    0 16px 56px rgba(0, 0, 0, 0.5),
+    0 4px 16px rgba(16, 255, 112, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.prize-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--matrix-green-bright);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.prize-card:hover {
+  transform: translateY(-12px);
+  border-color: var(--matrix-green-bright);
+  box-shadow: 
+    0 24px 72px rgba(0, 0, 0, 0.7),
+    0 8px 24px var(--matrix-green-glow),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.prize-card:hover::before {
+  opacity: 0.8;
+}
+
+.prize-1:hover {
+  box-shadow: 0 24px 72px rgba(255, 215, 0, 0.2), 0 8px 24px var(--matrix-green-glow);
+}
+
+.prize-2:hover {
+  box-shadow: 0 24px 72px rgba(192, 192, 192, 0.2), 0 8px 24px var(--matrix-green-glow);
+}
+
+.prize-3:hover {
+  box-shadow: 0 24px 72px rgba(205, 127, 50, 0.2), 0 8px 24px var(--matrix-green-glow);
+}
+
+.prize-place {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.9rem;
+  color: var(--matrix-green-bright);
+  margin-bottom: 1.5rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  font-weight: 700;
+  text-shadow: 0 0 15px var(--matrix-green-glow);
+  position: relative;
+  z-index: 1;
+}
+
+.prize-amount {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 2.2rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, #ffffff 0%, var(--matrix-green-bright) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 1.5rem;
+  letter-spacing: 0.08em;
+  position: relative;
+  z-index: 1;
+  filter: drop-shadow(0 0 20px rgba(0, 255, 100, 0.3));
+}
+
+.prize-reward {
+  font-size: 1rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  font-weight: 500;
+  position: relative;
+  z-index: 1;
+}
+
+.additional-rewards {
+  margin-top: 4rem;
+  padding-top: 3rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  text-align: center;
+}
+
+.reward-item {
+  font-size: 1rem;
+  color: var(--text-secondary);
+  margin: 1rem 0;
+  letter-spacing: 0.02em;
+}
+
+@media (max-width: 768px) {
+  .prizes-grid {
+    grid-template-columns: 1fr;
+  }
+}

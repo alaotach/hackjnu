@@ -1,0 +1,124 @@
+.footer {
+  padding: 8rem 2.5rem 4rem;
+  text-align: center;
+  border-top: 1px solid var(--border-subtle);
+  margin-top: 10rem;
+  position: relative;
+}
+
+.footer-content {
+  max-width: 800px;
+  margin: 3rem auto;
+}
+
+.reality-status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  margin-bottom: 3rem;
+  padding: 20px;
+  background: rgba(15, 20, 25, 0.9);
+  border: 2px solid rgba(0, 255, 100, 0.2);
+  border-radius: 8px;
+  backdrop-filter: blur(10px);
+}
+
+.reality-indicator {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 1rem;
+  color: var(--text-secondary);
+  letter-spacing: 0.05em;
+}
+
+.red-pill-text {
+  color: #ff4444;
+  text-shadow: 0 0 10px rgba(255, 68, 68, 0.5);
+}
+
+.blue-pill-text {
+  color: #4488ff;
+  text-shadow: 0 0 10px rgba(68, 136, 255, 0.5);
+}
+
+.switch-reality-btn {
+  padding: 10px 24px;
+  background: rgba(0, 255, 100, 0.05);
+  border: 2px solid var(--matrix-green-dim);
+  border-radius: 4px;
+  color: var(--matrix-green-bright);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  letter-spacing: 0.05em;
+}
+
+.switch-reality-btn:hover {
+  background: rgba(0, 255, 100, 0.1);
+  border-color: var(--matrix-green-bright);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 255, 100, 0.2);
+}
+
+.switch-reality-btn.confirm-state {
+  background: rgba(255, 68, 68, 0.1);
+  border-color: #ff4444;
+  color: #ff4444;
+  animation: confirmPulse 1s ease-in-out infinite;
+}
+
+@keyframes confirmPulse {
+  0%, 100% {
+    box-shadow: 0 0 10px rgba(255, 68, 68, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(255, 68, 68, 0.6);
+  }
+}
+
+.footer-year {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  margin-bottom: 0.5rem;
+  letter-spacing: 0.05em;
+}
+
+.footer-org {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 2rem;
+  letter-spacing: 0.05em;
+}
+
+.footer-quote {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 1rem;
+  color: var(--text-muted);
+  font-style: italic;
+  margin-top: 3rem;
+  letter-spacing: 0.05em;
+  opacity: 0.7;
+}
+
+.footer-binary {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  margin-top: 3rem;
+  letter-spacing: 0.3em;
+  opacity: 0.3;
+}
+
+@media (max-width: 768px) {
+  .reality-status {
+    flex-direction: column;
+    gap: 15px;
+    padding: 15px;
+  }
+
+  .switch-reality-btn {
+    width: 100%;
+  }
+}

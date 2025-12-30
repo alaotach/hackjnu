@@ -1,0 +1,211 @@
+.pill-choice {
+  max-width: 1200px;
+  margin: 10rem auto;
+  padding: 5rem 2rem;
+  text-align: center;
+  position: relative;
+}
+
+.pill-choice::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 80%;
+  height: 400px;
+  background: radial-gradient(ellipse, rgba(220, 38, 38, 0.06), rgba(59, 130, 246, 0.06), transparent);
+  filter: blur(80px);
+  pointer-events: none;
+}
+
+.pills-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5rem;
+  margin: 5rem 0;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 1;
+}
+
+.pill {
+  cursor: pointer;
+  transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  padding: 2.5rem;
+  opacity: 1;
+  position: relative;
+}
+
+.pill::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  pointer-events: none;
+}
+
+.blue-pill::before {
+  background: radial-gradient(circle, var(--glow-blue), transparent 70%);
+}
+
+.red-pill::before {
+  background: radial-gradient(circle, var(--glow-red), transparent 70%);
+}
+
+.pill:hover::before {
+  opacity: 1;
+}
+
+.pill.faded {
+  opacity: 0.25;
+  transform: scale(0.92) translateY(10px);
+  filter: blur(1px);
+}
+
+.pill-visual {
+  width: 90px;
+  height: 180px;
+  border-radius: 45px;
+  position: relative;
+  transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  overflow: hidden;
+}
+
+.pill-visual::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.1) 50%, transparent 70%);
+  animation: shimmer 3s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%) translateY(-100%) rotate(45deg);
+  }
+  100% {
+    transform: translateX(100%) translateY(100%) rotate(45deg);
+  }
+}
+
+.pill-visual.blue {
+  background: linear-gradient(180deg, #6db4ff 0%, #4f86ff 50%, #3b6ecc 100%);
+  box-shadow: 
+    0 12px 48px rgba(79, 134, 255, 0.5),
+    0 4px 16px rgba(79, 134, 255, 0.3),
+    inset 0 3px 6px rgba(255, 255, 255, 0.3),
+    inset 0 -3px 6px rgba(0, 0, 0, 0.4);
+}
+
+.pill-visual.red {
+  background: linear-gradient(180deg, #ff6b85 0%, #ff3b5c 50%, #cc2e48 100%);
+  box-shadow: 
+    0 12px 48px rgba(255, 59, 92, 0.5),
+    0 4px 16px rgba(255, 59, 92, 0.3),
+    inset 0 3px 6px rgba(255, 255, 255, 0.3),
+    inset 0 -3px 6px rgba(0, 0, 0, 0.4);
+}
+
+.blue-pill:hover .pill-visual.blue {
+  box-shadow: 
+    0 12px 48px var(--glow-blue),
+    0 0 80px rgba(59, 130, 246, 0.3),
+    inset 0 2px 4px rgba(255, 255, 255, 0.3),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.3);
+  transform: translateY(-8px) scale(1.05);
+}
+
+.red-pill.active .pill-visual.red {
+  animation: pillPulse 2.5s ease-in-out infinite;
+  box-shadow: 
+    0 12px 60px var(--glow-red),
+    0 0 100px rgba(220, 38, 38, 0.4),
+    inset 0 2px 4px rgba(255, 255, 255, 0.3),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.3);
+}
+
+@keyframes pillPulse {
+  0%, 100% {
+    transform: translateY(-8px) scale(1.05);
+  }
+  50% {
+    transform: translateY(-12px) scale(1.08);
+  }
+}
+
+.pill-text {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+  letter-spacing: 0.05em;
+  max-width: 220px;
+  transition: all 0.3s ease;
+  font-weight: 500;
+}
+
+.pill:hover .pill-text {
+  color: var(--text-primary);
+  transform: translateY(-4px);
+}
+
+.pills-divider {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 2rem;
+  color: var(--text-muted);
+  font-weight: 300;
+  opacity: 0.5;
+}
+
+.matrix-quote {
+  margin-top: 6rem;
+  padding-top: 3rem;
+  position: relative;
+}
+
+.matrix-quote::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 200px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--matrix-green), transparent);
+}
+
+.quote-text {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 1.15rem;
+  color: var(--text-secondary);
+  letter-spacing: 0.05em;
+  font-weight: 400;
+  font-style: italic;
+  animation: fadeIn 1s ease-out 1.2s backwards;
+}
+
+@media (max-width: 768px) {
+  .pills-container {
+    gap: 3rem;
+  }
+  
+  .pill-visual {
+    width: 70px;
+    height: 140px;
+    border-radius: 35px;
+  }
+}
